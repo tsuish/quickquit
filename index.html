@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>强哥离职倒计时</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#0f172a;
+            color:white;
+            font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+            overflow:hidden;
+        }
+
+        .container{
+            text-align:center;
+        }
+
+        h1{
+            font-size:60px;
+            margin-bottom:20px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .date{
+            font-size:20px;
+            color:#94a3b8;
+            margin-bottom:20px;
+        }
+
+        .countdown{
+            font-size:110px;
+            font-weight:bold;
+            color:#38bdf8;
+            text-shadow:0 0 20px rgba(56,189,248,0.8);
+        }
+
+        .text{
+            margin-top:20px;
+            font-size:28px;
+            color:#cbd5e1;
+        }
+
+        @keyframes glow{
+            from{
+                text-shadow:0 0 10px #38bdf8;
+            }
+            to{
+                text-shadow:0 0 30px #38bdf8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>强哥离职倒计时</h1>
+
+    <div class="date" id="dateInfo"></div>
+
+    <div class="countdown" id="countdown">--</div>
+
+    <div class="text">md，再坚持一下</div>
+</div>
+
+<script>
+    // ====== 1. 设置目标离职日期（自己改这里）======
+    // 格式：年, 月-1, 日, 时, 分, 秒
+    const targetDate = new Date(2026, 7, 24, 18, 0, 0); 
+    // 例如：2026年9月1日18:00（注意：月份从0开始，所以9月是8）
+
+    function update(){
+
+        const now = new Date();
+
+    // 更可靠的日期格式
+    const options = { 
+        year: 'numeric', 
+        month: '2-digit', 
+        day: '2-digit', 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit',
+        hour12: false
+    };
+
+        // ====== 显示日期信息 ======
+        const todayStr = now.toLocaleString("zh-CN", options);
+        const targetStr = targetDate.toLocaleString("zh-CN", options);
+
+        document.getElementById("dateInfo").innerHTML =
+            `今天：${todayStr}<br>离职时间：${targetStr}`;
+
+        // ====== 计算时间差（毫秒）======
+        let diff = targetDate - now;
+
+        if(diff <= 0){
+            document.getElementById("countdown").innerHTML = "🎉 已自由";
+            return;
+        }
+
+        // ====== 转换为 天/时/分/秒 ======
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+
+        const minutes = Math.floor(diff / (1000 * 60));
+        diff %= (1000 * 60);
+
+        const seconds = Math.floor(diff / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${days}天 ${hours}时 ${minutes}分 ${seconds}秒`;
+    }
+
+    // 每秒刷新
+    update();
+    setInterval(update, 1000);
+</script>
+
+</body>
+</html>
